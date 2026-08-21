@@ -1,109 +1,146 @@
-'use client'
+"use client"
 
-import { useState } from 'react'
+import { useState } from "react"
 
 export default function AccountPage() {
-  const [name, setName] = useState('Trader')
-  const [email, setEmail] = useState('trader@example.com')
-  const [saved, setSaved] = useState(false)
+  const [twoFactor, setTwoFactor] = useState(false)
+  const [message, setMessage] = useState("")
 
-  function saveProfile() {
-    setSaved(true)
-    setTimeout(() => setSaved(false), 2000)
+  const handlePasswordChange = () => {
+    setMessage("Password change option selected.")
+  }
+
+  const handleLogout = () => {
+    setMessage("Logout selected.")
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground p-6">
-      <div className="mx-auto max-w-3xl space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold">Account</h1>
-          <p className="mt-1 text-muted-foreground">
-            Manage your profile and account settings.
-          </p>
-        </div>
+    <main className="min-h-screen bg-slate-950 text-white p-6">
+      <div className="mx-auto max-w-3xl">
 
-        <section className="rounded-xl border border-border bg-card p-6">
-          <h2 className="text-xl font-semibold">Profile</h2>
+        <h1 className="text-3xl font-bold mb-2">
+          Account
+        </h1>
 
-          <div className="mt-5 space-y-4">
-            <div>
-              <label className="mb-2 block text-sm font-medium">
-                Full name
-              </label>
-              <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-lg border border-border bg-background px-4 py-3 outline-none"
-                placeholder="Your name"
-              />
-            </div>
+        <p className="text-slate-400 mb-8">
+          Manage your profile and account security.
+        </p>
+
+        {/* Profile */}
+        <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6 mb-6">
+          <h2 className="text-xl font-semibold mb-5">
+            Profile
+          </h2>
+
+          <div className="space-y-4">
 
             <div>
-              <label className="mb-2 block text-sm font-medium">
-                Email address
-              </label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border border-border bg-background px-4 py-3 outline-none"
-                placeholder="you@example.com"
-              />
-            </div>
-
-            <button
-              onClick={saveProfile}
-              className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground"
-            >
-              Save changes
-            </button>
-
-            {saved && (
-              <p className="text-sm text-green-500">
-                Profile updated successfully.
+              <p className="text-sm text-slate-400">
+                Account name
               </p>
-            )}
+              <p className="mt-1 font-medium">
+                My Account
+              </p>
+            </div>
+
+            <div>
+              <p className="text-sm text-slate-400">
+                Email
+              </p>
+              <p className="mt-1 font-medium">
+                Account email
+              </p>
+            </div>
+
+            <div>
+              <p className="text-sm text-slate-400">
+                Account status
+              </p>
+              <span className="inline-block mt-1 rounded-full bg-green-500/10 px-3 py-1 text-sm text-green-400">
+                Active
+              </span>
+            </div>
+
           </div>
         </section>
 
-        <section className="rounded-xl border border-border bg-card p-6">
-          <h2 className="text-xl font-semibold">Account Security</h2>
+        {/* Security */}
+        <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6 mb-6">
+          <h2 className="text-xl font-semibold mb-5">
+            Security
+          </h2>
 
-          <div className="mt-5 space-y-3">
-            <div className="flex items-center justify-between rounded-lg border border-border p-4">
+          <div className="space-y-4">
+
+            <button
+              onClick={handlePasswordChange}
+              className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-left hover:bg-slate-700"
+            >
+              <span className="font-semibold">
+                Change Password
+              </span>
+              <span className="block text-sm text-slate-400 mt-1">
+                Update your account password.
+              </span>
+            </button>
+
+            <div className="flex items-center justify-between rounded-lg border border-slate-700 bg-slate-800 p-4">
+
               <div>
-                <p className="font-medium">Password</p>
-                <p className="text-sm text-muted-foreground">
-                  Keep your account password secure.
+                <p className="font-semibold">
+                  Two-Factor Authentication
                 </p>
-              </div>
-              <button className="rounded-lg border border-border px-4 py-2 text-sm">
-                Change
-              </button>
-            </div>
 
-            <div className="flex items-center justify-between rounded-lg border border-border p-4">
-              <div>
-                <p className="font-medium">Two-factor authentication</p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-slate-400 mt-1">
                   Add an extra layer of account protection.
                 </p>
               </div>
-              <button className="rounded-lg border border-border px-4 py-2 text-sm">
-                Set up
+
+              <button
+                onClick={() => {
+                  setTwoFactor(!twoFactor)
+                  setMessage(
+                    !twoFactor
+                      ? "Two-factor authentication enabled."
+                      : "Two-factor authentication disabled."
+                  )
+                }}
+                className={`rounded-full px-4 py-2 text-sm font-semibold ${
+                  twoFactor
+                    ? "bg-green-600"
+                    : "bg-slate-700"
+                }`}
+              >
+                {twoFactor ? "ON" : "OFF"}
               </button>
+
             </div>
+
           </div>
         </section>
 
-        <section className="rounded-xl border border-border bg-card p-6">
-          <h2 className="text-xl font-semibold">Account Status</h2>
+        {/* Account actions */}
+        <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
 
-          <div className="mt-4 flex items-center gap-3">
-            <span className="h-3 w-3 rounded-full bg-green-500" />
-            <span>Account active</span>
-          </div>
+          <h2 className="text-xl font-semibold mb-5">
+            Account Actions
+          </h2>
+
+          <button
+            onClick={handleLogout}
+            className="w-full rounded-lg bg-red-600 px-5 py-3 font-semibold hover:bg-red-700"
+          >
+            Log Out
+          </button>
+
+          {message && (
+            <p className="mt-4 text-sm text-slate-300">
+              {message}
+            </p>
+          )}
+
         </section>
+
       </div>
     </main>
   )

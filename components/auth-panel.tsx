@@ -4,9 +4,9 @@ import { useState } from "react"
 
 export function AuthPanel() {
   const [mode, setMode] = useState<"login" | "signup">("login")
+  const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [name, setName] = useState("")
   const [message, setMessage] = useState("")
 
   function handleSubmit(e: React.FormEvent) {
@@ -17,103 +17,134 @@ export function AuthPanel() {
       return
     }
 
-    setMessage(
-      mode === "login"
-        ? "Login form submitted."
-        : "Account creation form submitted."
-    )
+    if (password.length < 6) {
+      setMessage("Password must be at least 6 characters.")
+      return
+    }
+
+    if (mode === "signup") {
+      setMessage(`Account created for ${name}.`)
+    } else {
+      setMessage("Login successful.")
+    }
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl">
-        <div className="mb-6 text-center">
-          <h1 className="text-2xl font-bold">Trading Account</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+    <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
+      <div className="w-full max-w-md">
+
+        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl">
+
+          <h1 className="text-3xl font-bold text-center">
+            Raywin
+          </h1>
+
+          <p className="text-center text-slate-400 mt-2 mb-6">
             {mode === "login"
-              ? "Sign in to access your trading dashboard"
-              : "Create your trading account"}
+              ? "Sign in to your account"
+              : "Create your Raywin account"}
           </p>
-        </div>
 
-        <div className="mb-6 grid grid-cols-2 rounded-lg bg-muted p-1">
-          <button
-            type="button"
-            onClick={() => setMode("login")}
-            className={`rounded-md px-4 py-2 text-sm font-medium ${
-              mode === "login" ? "bg-background shadow" : ""
-            }`}
-          >
-            Login
-          </button>
+          <div className="grid grid-cols-2 gap-2 mb-6">
+            <button
+              type="button"
+              onClick={() => {
+                setMode("login")
+                setMessage("")
+              }}
+              className={`rounded-lg py-2 font-semibold ${
+                mode === "login"
+                  ? "bg-blue-600"
+                  : "bg-slate-800 text-slate-400"
+              }`}
+            >
+              Login
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setMode("signup")}
-            className={`rounded-md px-4 py-2 text-sm font-medium ${
-              mode === "signup" ? "bg-background shadow" : ""
-            }`}
-          >
-            Sign Up
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMode("signup")
+                setMessage("")
+              }}
+              className={`rounded-lg py-2 font-semibold ${
+                mode === "signup"
+                  ? "bg-blue-600"
+                  : "bg-slate-800 text-slate-400"
+              }`}
+            >
+              Sign Up
+            </button>
+          </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {mode === "signup" && (
+          <form onSubmit={handleSubmit} className="space-y-4">
+
+            {mode === "signup" && (
+              <div>
+                <label className="block text-sm text-slate-400 mb-1">
+                  Full Name
+                </label>
+
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  className="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-3 outline-none focus:border-blue-500"
+                />
+              </div>
+            )}
+
             <div>
-              <label className="mb-1 block text-sm font-medium">
-                Full Name
+              <label className="block text-sm text-slate-400 mb-1">
+                Email
               </label>
+
               <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
-                className="w-full rounded-lg border border-border bg-background px-3 py-2 outline-none"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-3 outline-none focus:border-blue-500"
               />
+            </div>
+
+            <div>
+              <label className="block text-sm text-slate-400 mb-1">
+                Password
+              </label>
+
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-3 outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-blue-600 px-5 py-3 font-semibold hover:bg-blue-700"
+            >
+              {mode === "login" ? "Login" : "Create Account"}
+            </button>
+
+          </form>
+
+          {message && (
+            <div className="mt-5 rounded-lg bg-slate-800 p-4 text-sm text-slate-300">
+              {message}
             </div>
           )}
 
-          <div>
-            <label className="mb-1 block text-sm font-medium">
-              Email
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full rounded-lg border border-border bg-background px-3 py-2 outline-none"
-            />
-          </div>
+          <p className="text-center text-xs text-slate-500 mt-6">
+            Secure account access
+          </p>
 
-          <div>
-            <label className="mb-1 block text-sm font-medium">
-              Password
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter password"
-              className="w-full rounded-lg border border-border bg-background px-3 py-2 outline-none"
-            />
-          </div>
+        </div>
 
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground"
-          >
-            {mode === "login" ? "Login" : "Create Account"}
-          </button>
-
-          {message && (
-            <p className="text-center text-sm text-muted-foreground">
-              {message}
-            </p>
-          )}
-        </form>
       </div>
-    </div>
+    </main>
   )
-      }
+}
